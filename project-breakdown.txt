@@ -1,0 +1,39 @@
+Project Breakdown: PlateFlow Data Pipeline
+Phase 1: Bronze Layer (Raw Data - Streaming)
+Objective: Simulate real-time order data ingestion and store it in a raw staging table.
+Tools: Apache Kafka (for streaming), Python (for producer/consumer scripts), PostgreSQL (for bronze.raw_orders table).
+Tasks:
+Set up Kafka.
+Create a Python script to act as a data producer, generating mock order data.
+Create a Python script to act as a data consumer, reading from Kafka and storing data into the bronze.raw_orders table in PostgreSQL.
+
+Phase 2: Silver Layer (Cleaned Data - Batch)
+Objective: Clean and transform raw data, flattening structures and validating basic fields, then load into a cleaned table.
+Tools: Python with Pandas, PostgreSQL (for silver.orders table).
+Tasks:
+Read daily raw data from bronze.raw_orders.
+Perform data type casting (e.g., numeric, date fields).
+Flatten nested order items (each line item becomes a record).
+Handle null values and invalid data (basic validation).
+Load cleaned data into the silver.orders table.
+
+Phase 3: Gold Layer (Aggregated Data - SQL Analytics)
+Objective: Perform aggregations on the cleaned Silver layer data to derive key business insights (KPIs) and store them in dedicated analytics tables.
+Tools: SQL, PostgreSQL (for gold schema tables).
+Tasks:
+Order and Revenue Summary: Calculate daily total orders and total revenue per restaurant.
+Best-Selling Dishes: Identify and rank top 5 or 10 best-selling dishes per restaurant.
+Peak Hours & Most Ordered Food: Determine busiest hours for orders and the most ordered food during those times.
+Menu Performance: Aggregate data for a pie chart showing proportion of orders for each menu item.
+Customer Insights: Identify top customers (by frequency/spending).
+Sales Trends: Calculate daily/weekly order or revenue trends.
+Average Order Value (AOV): Calculate AOV per restaurant (Total Revenue / Total Orders).
+Customer Retention Rate: (This might require a slightly more complex approach, potentially involving historical data or tracking in the Silver/Gold layer.) Calculate the percentage of returning customers over time.
+
+Phase 4: Orchestration and Visualization
+Objective: Automate the entire data pipeline and visualize the Gold layer insights.
+Tools: Apache Airflow, Docker, Tableau Public / Power BI.
+Tasks:
+Create an Airflow DAG to automate the Bronze (consumer), Silver, and Gold layer processes daily.
+Containerize Kafka, PostgreSQL, and Airflow using Docker.
+Connect Tableau/Power BI to the Gold layer tables to build dashboards for restaurant owners.

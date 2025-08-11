@@ -1,0 +1,20 @@
+{"timestamp":"2025-08-11T16:53:33.031234","level":"info","event":"DAG bundles loaded: dags-folder, example_dags","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2025-08-11T16:53:33.031924","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/plate_flow_pipeline.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2025-08-11T16:53:33.077142Z","level":"info","event":"Task instance is in running state","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:33.078176Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.QUEUED","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:33.078765Z","level":"info","event":"Current task name:run_gold_layer_processor","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:33.079291Z","level":"info","event":"Dag name:plate_flow_pipeline","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:33.055305","level":"info","event":"Tmp dir root location: /tmp","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.057315","level":"info","event":"Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/gold_layer_processor.py']","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.073944","level":"info","event":"Output:","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.258128","level":"info","event":"Establish connection to the database in the silver processing","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.258376","level":"info","event":"Connection established","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.258494","level":"info","event":"Processing data for date: 2025-08-11 into gold.daily_restaurant_summary..","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.258644","level":"info","event":"Error: SQL file not found at sql/daily_restaurant_summary.sql","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.258765","level":"info","event":"Skipping daily restaurant summary due to SQL loading error","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.258860","level":"info","event":"PostgreSQL connection closed for Gold processor","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.272080","level":"info","event":"Command exited with return code 0","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:33.273248","level":"info","event":"Pushing xcom","ti":"RuntimeTaskInstance(id=UUID('01989a0d-2086-7858-8451-744f097b6e57'), task_id='run_gold_layer_processor', dag_id='plate_flow_pipeline', run_id='scheduled__2025-08-11T16:53:19.875900+00:00', try_number=1, map_index=-1, hostname='039b5c8f292f', context_carrier={}, task=<Task(BashOperator): run_gold_layer_processor>, bundle_instance=LocalDagBundle(name=dags-folder), max_tries=1, start_date=datetime.datetime(2025, 8, 11, 16, 53, 32, 461602, tzinfo=TzInfo(UTC)), end_date=None, state=<TaskInstanceState.RUNNING: 'running'>, is_mapped=False, rendered_map_index=None)","logger":"task"}
+{"timestamp":"2025-08-11T16:53:33.309505Z","level":"info","event":"Task instance in success state","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:33.310041Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.RUNNING","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:33.310416Z","level":"info","event":"Task operator:<Task(BashOperator): run_gold_layer_processor>","chan":"stdout","logger":"task"}

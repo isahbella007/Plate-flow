@@ -1,0 +1,25 @@
+{"timestamp":"2025-08-11T16:53:31.713454","level":"info","event":"DAG bundles loaded: dags-folder, example_dags","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2025-08-11T16:53:31.714092","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/plate_flow_pipeline.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2025-08-11T16:53:32.193481Z","level":"info","event":"Task instance is in running state","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:32.194176Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.QUEUED","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:32.194588Z","level":"info","event":"Current task name:run_silver_layer_processor","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:32.194994Z","level":"info","event":"Dag name:plate_flow_pipeline","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:32.195428Z","level":"info","event":"Task instance in success state","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:32.195833Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.RUNNING","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:32.196286Z","level":"info","event":"Task operator:<Task(BashOperator): run_silver_layer_processor>","chan":"stdout","logger":"task"}
+{"timestamp":"2025-08-11T16:53:31.740599","level":"info","event":"Tmp dir root location: /tmp","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:31.741724","level":"info","event":"Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/silver_layer_processor.py']","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:31.754812","level":"info","event":"Output:","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.023124","level":"info","event":"Establish connection to the database in the silver processing","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.023318","level":"info","event":"Connection established","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.023437","level":"info","event":"Fetching unprocessed orders from bronze.raw_orders...","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.023562","level":"info","event":"Found 2 unprocessed orders.","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.023675","level":"info","event":"Cursor closed","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.023795","level":"info","event":"Preparing to insert 13 records into silver.orders...","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.023908","level":"info","event":"Successfully inserted 13 records into silver.orders","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.024017","level":"info","event":"Marking 2 orders as processed in bronze.raw orders","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.024124","level":"info","event":"Successfully updated processed flages in the bronze.raw_orders","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.024240","level":"info","event":"Cursor closed for process.","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.024349","level":"info","event":"PostgreSQL connection closed","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.032890","level":"info","event":"Command exited with return code 0","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-08-11T16:53:32.033696","level":"info","event":"Pushing xcom","ti":"RuntimeTaskInstance(id=UUID('01989a0d-2085-7268-b299-69c5277a0269'), task_id='run_silver_layer_processor', dag_id='plate_flow_pipeline', run_id='scheduled__2025-08-11T16:53:19.875900+00:00', try_number=1, map_index=-1, hostname='039b5c8f292f', context_carrier={}, task=<Task(BashOperator): run_silver_layer_processor>, bundle_instance=LocalDagBundle(name=dags-folder), max_tries=1, start_date=datetime.datetime(2025, 8, 11, 16, 53, 29, 181463, tzinfo=TzInfo(UTC)), end_date=None, state=<TaskInstanceState.RUNNING: 'running'>, is_mapped=False, rendered_map_index=None)","logger":"task"}
