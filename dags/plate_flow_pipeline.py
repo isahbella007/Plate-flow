@@ -20,12 +20,12 @@ with DAG(
     # Define the task to run the Silver layer processor 
     run_silver_processor = BashOperator(
         task_id='run_silver_layer_processor', 
-        bash_command='python /opt/airflow/scripts/silver_layer_processor.py'
+        bash_command='python /opt/airflow/v2/scripts/silver_layer_processor.py'
     )
 
     run_gold_processor = BashOperator(
         task_id='run_gold_layer_processor', 
-        bash_command='python /opt/airflow/scripts/gold_layer_processor.py'
+        bash_command='python /opt/airflow/v2/scripts/gold_layer_processor.py'
     )
 
     # gold should run only after silver 

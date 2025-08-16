@@ -77,8 +77,8 @@ x-airflow-common:
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
-    - ${AIRFLOW_PROJ_DIR:-.}/scripts:/opt/airflow/scripts
-    - ${AIRFLOW_PROJ_DIR:-.}/sql:/opt/airflow/sql
+    - ${AIRFLOW_PROJ_DIR:-.}/scripts:/opt/airflow/v2/scripts
+    - ${AIRFLOW_PROJ_DIR:-.}/sql:/opt/airflow/v2/sql
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on
@@ -91,7 +91,7 @@ x-airflow-common:
 
 services:
   postgres:
-    image: postgres:13
+    image: postgis/postgis:13-3.1
     environment:
       POSTGRES_USER: airflow
       POSTGRES_PASSWORD: airflow
@@ -383,25 +383,25 @@ services:
       broker:
         condition: service_healthy
     volumes:
-      - ./scripts:/app/scripts
-      - ./plate_flow_venv/lib/python3.9/site-packages:/usr/local/lib/python3.9/site-packages
+      - ./scripts:/app/v2/scripts
+      # - ./plate_flow_venv/lib/python3.9/site-packages:/usr/local/lib/python3.9/site-packages
     working_dir: /app
-    command: sh -c "set -ex && python -m ensurepip --default-pip && pip install kafka-python Faker && python scripts/kafka_producer.py"
+    command: sh -c "set -ex && python -m ensurepip --default-pip && pip install kafka-python Faker && python v2/scripts/kafka_producer.py"
     restart: on-failure
   
-  # kafka-consumer: # New service for our Kafka consumer
-  #       image: python:3.9-slim-buster # Or any suitable Python image
-  #       depends_on:
-  #         broker:
-  #           condition: service_healthy
-  #         postgres:
-  #           condition: service_healthy
-  #       volumes:
-  #         - ./scripts:/app/scripts # Mount your scripts directory into the container
-  #         - ./plate_flow_venv/lib/python3.9/site-packages:/usr/local/lib/python3.9/site-packages
-  #       working_dir: /app
-  #       command: sh -c "set -ex && python -m ensurepip --default-pip && pip install kafka-python psycopg2-binary && sleep 5 && python scripts/kafka_consumer.py"
-  #       restart: on-failure # Restarts if the script crashes
+  kafka-consumer: # New service for our Kafka consumer
+        image: python:3.9-slim-buster # Or any suitable Python image
+        depends_on:
+          broker:
+            condition: service_healthy
+          postgres:
+            condition: service_healthy
+        volumes:
+          - ./scripts:/app/v2/scripts # Mount your scripts directory into the container
+          # - ./plate_flow_venv/lib/python3.9/site-packages:/usr/local/lib/python3.9/site-packages
+        working_dir: /app
+        command: sh -c "set -ex && python -m ensurepip --default-pip && pip install kafka-python psycopg2-binary && sleep 5 && python v2/scripts/kafka_consumer.py"
+        restart: on-failure # Restarts if the script crashes
 
   # silver-processor:
   #       image: python:3.9-slim-buster # Or any suitable Python image
