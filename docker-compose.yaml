@@ -383,25 +383,25 @@ services:
       broker:
         condition: service_healthy
     volumes:
-      - ./scripts:/app/v2/scripts
+      - ./v2:/app/v2
       # - ./plate_flow_venv/lib/python3.9/site-packages:/usr/local/lib/python3.9/site-packages
     working_dir: /app
-    command: sh -c "set -ex && python -m ensurepip --default-pip && pip install kafka-python Faker && python v2/scripts/kafka_producer.py"
+    command: sh -c "set -ex && python -m ensurepip --default-pip && pip install kafka-python Faker psycopg2-binary && python -m v2.scripts.kafka_producer"
     restart: on-failure
   
-  kafka-consumer: # New service for our Kafka consumer
-        image: python:3.9-slim-buster # Or any suitable Python image
-        depends_on:
-          broker:
-            condition: service_healthy
-          postgres:
-            condition: service_healthy
-        volumes:
-          - ./scripts:/app/v2/scripts # Mount your scripts directory into the container
-          # - ./plate_flow_venv/lib/python3.9/site-packages:/usr/local/lib/python3.9/site-packages
-        working_dir: /app
-        command: sh -c "set -ex && python -m ensurepip --default-pip && pip install kafka-python psycopg2-binary && sleep 5 && python v2/scripts/kafka_consumer.py"
-        restart: on-failure # Restarts if the script crashes
+  # kafka-consumer: # New service for our Kafka consumer
+  #       image: python:3.9-slim-buster # Or any suitable Python image
+  #       depends_on:
+  #         broker:
+  #           condition: service_healthy
+  #         postgres:
+  #           condition: service_healthy
+  #       volumes:
+  #         - ./scripts:/app/v2/scripts # Mount your scripts directory into the container
+  #         # - ./plate_flow_venv/lib/python3.9/site-packages:/usr/local/lib/python3.9/site-packages
+  #       working_dir: /app
+  #       command: sh -c "set -ex && python -m ensurepip --default-pip && pip install kafka-python psycopg2-binary && sleep 5 && python v2/scripts/kafka_consumer.py"
+  #       restart: on-failure # Restarts if the script crashes
 
   # silver-processor:
   #       image: python:3.9-slim-buster # Or any suitable Python image

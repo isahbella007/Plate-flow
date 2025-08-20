@@ -10,5 +10,6 @@
             "username": "airflow",
             "password": "airflow"
         }
-    ]
+    ],
+    "workbench.colorTheme": "Default Dark+"
 }

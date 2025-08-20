@@ -2,3 +2,4 @@ logs/dag_id=plate_flow_pipeline
 project.txt
 .env
 logs/dag_processor
+.vscode

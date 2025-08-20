@@ -1,4 +1,5 @@
 import json
+import re
 from faker import Faker
 import random
 import time
@@ -20,7 +21,7 @@ KAFKA_TOPIC = 'raw_orders_geospatial' # Updated topic name for V2
 
 # Database configuration
 DB_HOST = 'postgres'
-DB_NAME = 'airflow'
+DB_NAME = 'postgres'
 DB_USER = 'airflow'
 DB_PASSWORD = 'airflow'
 
@@ -31,13 +32,14 @@ producer = KafkaProducer(
 )
 
 print("Kafka producer initialized.")
-
+print('Change showing 1')
 # --- NEW/UPDATED: Database Data Fetching ---
 def fetch_db_data():
     """
     Fetches restaurant and customer data, along with restaurant operational configs and menu items,
     from the PostgreSQL database.
     """
+    print('You want to fetch db data')
     conn = None
     restaurants_data = []
     customers_data = []
@@ -45,6 +47,7 @@ def fetch_db_data():
     try:
         conn = psycopg2.connect(host=DB_HOST, database=DB_NAME, user=DB_USER, password=DB_PASSWORD)
         cur = conn.cursor(cursor_factory=RealDictCursor)
+        print("Database connected")
 
         # Fetch restaurants with all their new operational columns
         cur.execute("""
@@ -175,9 +178,13 @@ def generate_mock_order():
 
     # Parse customer location WKT string into latitude and longitude for the message
     try:
-        coords_str = customer_location_wkt.replace('POINT (', '').replace(')', '')
-        longitude, latitude = map(float, coords_str.split())
-    except ValueError as e:
+        # Use regex to find all number-like parts of the string, handling positive/negative floats and integers.
+        coords = re.findall(r"[-+]?\d*\.\d+|[-+]?\d+", customer_location_wkt)
+        if len(coords) != 2:
+            raise ValueError("Could not find exactly two coordinates in WKT string")
+        longitude, latitude = map(float, coords)
+        print(longitude, latitude)
+    except (ValueError, TypeError) as e:
         print(f"Error parsing WKT '{customer_location_wkt}': {e}. Skipping order.")
         return None
 
@@ -204,7 +211,7 @@ def produce_messages():
     Continuously generates and sends mock order data to Kafka.
     Now dynamically pulls all restaurant and menu data from the database.
     """
-    print(f"Starting Kafka producer, sending data to topic: {KAFKA_TOPIC}")
+    print(f"Starting Kafka producer, sending data to topic: {KAFKA_TOPIC} you are in v2")
 
     next_order_due_times = {}
     # Initialize next order time for each restaurant based on its DB ID and fetched config
@@ -253,7 +260,7 @@ def produce_messages():
                     # (This logic might need refinement if 'generate_mock_order' always picks randomly without considering 'next_restaurant_id')
                     # For simplicity, we assume generate_mock_order will eventually produce for all restaurants.
                     producer.send(KAFKA_TOPIC, value=order_data)
-                    print(f"Produced order: {order_data['order_id']} | Res ID: {order_data['restaurant_id']} | Cust ID: {order_data['customer_id']} | Status: {order_data['order_status']} at {current_time.strftime('%H:%M:%S')}")
+                    print(f"Produced order: {order_data['order_id']} | Res ID: {order_data['restaurant_id']} | Cust ID: {order_data['customer_id']} | Status: {order_data['order_status']} | Order: {order_data['items']} at {current_time.strftime('%H:%M:%S')}")
                 else:
                     print(f"Skipped production for an order (generation failed for an internal reason).")
             else:
