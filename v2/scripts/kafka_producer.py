@@ -196,12 +196,6 @@ def generate_mock_order():
         "total_price": round(total_price, 2),
         "items": items,
         "payment_method": random.choice(payment_methods),
-        "delivery_address": {
-            "street": fake.street_address(),
-            "city": restaurant_config["city"],
-            "zip_code": fake.postcode(), # Generate a random zip code
-            "country": restaurant_config["country"]
-        },
         "customer_location": {"latitude": latitude, "longitude": longitude},
         "order_status": "pending",
     }

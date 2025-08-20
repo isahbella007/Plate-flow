@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS bronze.raw_orders_geospatial (
     order_status VARCHAR(50) NOT NULL DEFAULT 'pending',
     order_details JSONB,
     delivery_location GEOGRAPHY(POINT, 4326),
+    processed BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

@@ -1,0 +1,4 @@
+psycopg2
+kafka-python # Note: The kafka library is often 'kafka-python'
+faker
+apache-airflow

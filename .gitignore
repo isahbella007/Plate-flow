@@ -1,4 +1,4 @@
-logs/dag_id=plate_flow_pipeline
+logs/
 project.txt
 .env
 logs/dag_processor
