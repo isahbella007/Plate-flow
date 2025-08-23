@@ -43,13 +43,17 @@ CREATE TABLE IF NOT EXISTS core.drivers (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     vehicle_id VARCHAR(50),
-    -- FIX: Foreign key now correctly points to 'core.restaurants'.
     restaurant_id INT NOT NULL REFERENCES core.restaurants(id),
-    -- FIX: Added the missing 'current_location' column required for the index.
     current_location GEOGRAPHY(POINT, 4326),
-    is_available BOOLEAN DEFAULT TRUE
+    -- New status model for advanced batching logic
+    status VARCHAR(50) NOT NULL DEFAULT 'available' CHECK (status IN ('available', 'collecting', 'delivering')),
+    current_order_count INT NOT NULL DEFAULT 0 CHECK (current_order_count >= 0 AND current_order_count <= 5),
+    batch_window_ends_at TIMESTAMPTZ
 );
 
+alter table core.drivers add column status VARCHAR(50) NOT NULL DEFAULT 'available' CHECK (status IN ('available', 'collecting', 'delivering')),
+alter table core.drivers add column current_order_count INT NOT NULL DEFAULT 0 CHECK (current_order_count >= 0 AND current_order_count <= 5),
+    batch_window_ends_at TIMESTAMPTZ
 -- Table for Orders
 -- FIX: Renamed to 'core.orders' to be in the correct schema and for consistency.
 CREATE TABLE IF NOT EXISTS bronze.raw_orders_geospatial (
